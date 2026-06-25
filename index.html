@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bundle of Joy — July Payday Sale Strategy · Cinnamon Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cocoa:#2A1A11;
+    --cocoa-2:#3E2A1C;
+    --paper:#F5EDDF;
+    --paper-2:#EFE5D3;
+    --cream:#FCF8F1;
+    --cinnamon:#A23C16;
+    --cinnamon-bright:#C0531F;
+    --gold:#9C7A2E;
+    --ink:#2A1A11;
+    --body:#3A2A1E;
+    --muted:#71604F;
+    --line:rgba(42,26,17,0.14);
+    --line-strong:rgba(42,26,17,0.28);
+    --line-light:rgba(245,237,223,0.16);
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--body);
+    font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- type primitives ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono',ui-monospace,monospace;
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--cinnamon);
+  }
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;color:var(--ink);font-weight:600;margin:0;line-height:1.1;}
+  p{margin:0 0 1.05em;}
+  strong{color:var(--ink);font-weight:600;}
+  a{color:var(--cinnamon);}
+
+  /* ---------- cover ---------- */
+  .cover{
+    background:var(--cocoa);
+    color:var(--paper);
+    padding:84px 7vw 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:5px;
+    background:linear-gradient(90deg,var(--cinnamon) 0%,var(--gold) 100%);
+  }
+  .cover-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2;}
+  .cover-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    flex-wrap:wrap;gap:14px;
+    border-bottom:1px solid var(--line-light);
+    padding-bottom:22px;margin-bottom:48px;
+  }
+  .cover-top .eyebrow{color:var(--gold);}
+  .cover-top .doc-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.14em;
+    color:rgba(245,237,223,0.6);text-transform:uppercase;
+  }
+  .cover h1{
+    font-size:clamp(46px,8.4vw,92px);
+    color:var(--paper);
+    font-weight:600;
+    letter-spacing:-0.015em;
+    margin:0 0 6px;
+  }
+  .cover h1 .em{font-style:italic;color:var(--cinnamon-bright);font-weight:500;}
+  .cover .kicker{
+    font-family:'Fraunces',serif;
+    font-size:clamp(19px,2.6vw,25px);
+    color:rgba(245,237,223,0.82);
+    font-weight:400;font-style:italic;
+    margin:0 0 36px;max-width:680px;
+  }
+  .thesis{
+    font-size:clamp(18px,2.4vw,21px);
+    line-height:1.5;
+    color:var(--paper);
+    max-width:660px;
+    border-left:2px solid var(--cinnamon);
+    padding-left:22px;
+    margin:0 0 50px;
+  }
+  .thesis .quiet{color:rgba(245,237,223,0.62);}
+
+  .kpi-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line-light);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .kpi{padding:22px 24px;border-right:1px solid var(--line-light);}
+  .kpi:last-child{border-right:none;}
+  .kpi .k-label{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:9px;
+  }
+  .kpi .k-value{
+    font-family:'Fraunces',serif;font-size:clamp(28px,4.5vw,40px);
+    color:var(--paper);font-weight:600;line-height:1;letter-spacing:-0.01em;
+  }
+  .kpi .k-sub{font-size:13px;color:rgba(245,237,223,0.55);margin-top:7px;}
+
+  /* ---------- contents ---------- */
+  .contents{
+    max-width:var(--maxw);margin:0 auto;
+    padding:56px 7vw;
+  }
+  .contents-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:0 56px;margin-top:24px;
+    border-top:1px solid var(--line-strong);
+  }
+  .toc-item{
+    display:flex;gap:16px;align-items:baseline;
+    padding:13px 2px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--body);
+  }
+  .toc-item:hover .toc-title{color:var(--cinnamon);}
+  .toc-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold);min-width:26px;}
+  .toc-title{font-family:'Fraunces',serif;font-size:16px;font-weight:500;transition:color .15s;}
+
+  /* ---------- layout ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:0 7vw;}
+  section{padding:62px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .sec-head{margin-bottom:30px;}
+  .sec-head .eyebrow{display:block;margin-bottom:13px;}
+  .sec-head h2{
+    font-size:clamp(28px,4.4vw,40px);
+    letter-spacing:-0.012em;font-weight:600;
+  }
+  .lede{font-size:19px;color:var(--ink);line-height:1.55;max-width:640px;}
+  h3{font-size:21px;margin:34px 0 12px;font-weight:600;}
+  h4{font-size:16px;font-family:'Hanken Grotesk',sans-serif;font-weight:700;color:var(--ink);margin:0 0 6px;letter-spacing:0.01em;}
+
+  /* ---------- ledger callout (signature) ---------- */
+  .ledger{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-top:3px solid var(--cinnamon);
+    border-radius:3px;
+    padding:26px 30px;
+    margin:30px 0;
+  }
+  .ledger-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:11px 0;border-bottom:1px dashed var(--line);
+    gap:18px;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .l-label{font-size:14.5px;color:var(--muted);}
+  .ledger-row .l-val{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--ink);font-weight:500;white-space:nowrap;}
+  .ledger-row.total{border-top:1.5px solid var(--ink);border-bottom:none;margin-top:6px;padding-top:14px;}
+  .ledger-row.total .l-label{color:var(--ink);font-weight:600;font-family:'Fraunces',serif;font-size:16px;}
+  .ledger-row.total .l-val{color:var(--cinnamon);font-weight:600;font-size:18px;}
+
+  /* ---------- stat band ---------- */
+  .statband{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    margin:28px 0;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    background:var(--cream);
+  }
+  .statband .sb{padding:22px 22px;border-right:1px solid var(--line);}
+  .statband .sb:last-child{border-right:none;}
+  .sb .sb-num{font-family:'Fraunces',serif;font-size:34px;color:var(--cinnamon);font-weight:600;line-height:1;}
+  .sb .sb-txt{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.4;}
+
+  /* ---------- pillars ---------- */
+  .pillar{
+    border-left:2px solid var(--line-strong);
+    padding:4px 0 4px 26px;margin:0 0 30px;position:relative;
+  }
+  .pillar::before{
+    content:attr(data-n);
+    position:absolute;left:-1px;top:2px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--cinnamon);
+    background:var(--paper);padding:0 0 6px;transform:translateX(-50%);
+  }
+  .pillar h3{margin:0 0 14px;font-size:20px;}
+  .pillar-grid{display:grid;grid-template-columns:1fr;gap:4px;}
+  .pl-row{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:18px;}
+  .pl-row .pl-k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);padding-top:3px;}
+  .pl-row .pl-v{font-size:15.5px;color:var(--body);}
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto;margin:26px 0;border:1px solid var(--line);border-radius:3px;}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;background:var(--cream);}
+  thead th{
+    background:var(--cocoa);color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+    text-align:left;padding:13px 16px;vertical-align:middle;
+  }
+  tbody td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body);line-height:1.5;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:var(--paper-2);}
+  td .num,th .num{font-family:'IBM Plex Mono',monospace;}
+  .num{font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+  .tag{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;
+    padding:3px 8px;border-radius:2px;font-weight:500;white-space:nowrap;
+  }
+  .tag.tof{background:#EADfce;color:#7a6a2e;border:1px solid #cdbf99;}
+  .tag.mof{background:#f0d9c8;color:#9a4b22;border:1px solid #ddb497;}
+  .tag.bof{background:#e7c9bd;color:#8a2f12;border:1px solid #cc9a86;}
+  td strong{color:var(--ink);}
+  caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--muted);padding:10px 16px;font-style:italic;}
+
+  /* ---------- interlude ---------- */
+  .interlude{
+    background:var(--cocoa);color:var(--paper);
+    margin:0 -7vw;padding:60px 7vw;
+    border:none;
+  }
+  .interlude-inner{max-width:var(--maxw);}
+  .interlude .eyebrow{color:var(--gold);}
+  .interlude blockquote{
+    margin:18px 0 0;font-family:'Fraunces',serif;font-style:italic;
+    font-size:clamp(24px,3.6vw,34px);line-height:1.28;color:var(--paper);font-weight:400;
+  }
+  .interlude blockquote .hl{color:var(--cinnamon-bright);font-style:normal;font-weight:500;}
+
+  /* ---------- message chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;}
+  .chip{
+    font-family:'Fraunces',serif;font-size:15px;font-style:italic;
+    background:var(--cream);border:1px solid var(--line);
+    padding:9px 15px;border-radius:30px;color:var(--ink);
+  }
+
+  /* ---------- direction columns ---------- */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;margin:20px 0;}
+  .dir-list{list-style:none;margin:0;padding:0;}
+  .dir-list li{
+    padding:8px 0 8px 22px;border-bottom:1px solid var(--line);position:relative;font-size:15px;color:var(--body);
+  }
+  .dir-list li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;background:var(--cinnamon);border-radius:1px;}
+
+  /* ---------- key note ---------- */
+  .note{
+    background:var(--paper-2);border-left:3px solid var(--gold);
+    padding:16px 20px;margin:24px 0;font-size:14.5px;color:var(--body);border-radius:0 3px 3px 0;
+  }
+  .note strong{color:var(--ink);}
+
+  ul.clean{margin:14px 0 18px;padding-left:0;list-style:none;}
+  ul.clean li{padding:6px 0 6px 24px;position:relative;font-size:16px;}
+  ul.clean li::before{content:"—";position:absolute;left:0;color:var(--cinnamon);font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--cocoa);color:rgba(245,237,223,0.7);
+    padding:46px 7vw;text-align:center;
+  }
+  footer .f-mark{font-family:'Fraunces',serif;font-size:22px;color:var(--paper);font-style:italic;margin-bottom:10px;}
+  footer .f-meta{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(245,237,223,0.45);}
+
+  /* ---------- reveal ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards;}
+    .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}
+    @keyframes rise{to{opacity:1;transform:none;}}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    body{font-size:16px;}
+    .cover{padding:54px 28px 48px;}
+    .kpi-strip{grid-template-columns:1fr;}
+    .kpi{border-right:none;border-bottom:1px solid var(--line-light);}
+    .kpi:last-child{border-bottom:none;}
+    .contents-grid{grid-template-columns:1fr;}
+    .statband{grid-template-columns:1fr;}
+    .statband .sb{border-right:none;border-bottom:1px solid var(--line);}
+    .statband .sb:last-child{border-bottom:none;}
+    .cols2{grid-template-columns:1fr;}
+    .pl-row{grid-template-columns:1fr;gap:2px;}
+    .contents,main{padding-left:28px;padding-right:28px;}
+    .interlude{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px;}
+    footer{padding-left:28px;padding-right:28px;}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .cover,.interlude,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section{page-break-inside:avoid;}
+    .reveal{opacity:1 !important;transform:none !important;animation:none !important;}
+    .table-wrap{overflow:visible;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-top reveal d1">
+      <span class="eyebrow">Cinnamon Kitchen · Performance Strategy</span>
+      <span class="doc-meta">Confidential · July FY26 · 7-Day Plan</span>
+    </div>
+    <div class="eyebrow reveal d1" style="margin-bottom:18px;">July Payday Sale</div>
+    <h1 class="reveal d2">Bundle <span class="em">of</span> Joy</h1>
+    <p class="kicker reveal d2">Your monthly healthy snack stock-up — not another sale.</p>
+    <p class="thesis reveal d3">A seven-day campaign engineered to lift average order value and monetise an existing warm audience around a single hero bundle and a complimentary premium tasting — <span class="quiet">protecting brand equity by replacing discounting with discovery.</span></p>
+    <div class="kpi-strip reveal d4">
+      <div class="kpi">
+        <div class="k-label">Revenue Target</div>
+        <div class="k-value">₹2.50L</div>
+        <div class="k-sub">₹2,50,000 over 7 days</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Target ROAS</div>
+        <div class="k-value">2.2×</div>
+        <div class="k-sub">≈ ₹1,13,500 planned spend</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Strategic Lever</div>
+        <div class="k-value">80%</div>
+        <div class="k-sub">media &amp; creative on warm audiences</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CONTENTS ============ -->
+<nav class="contents">
+  <span class="eyebrow">Contents</span>
+  <div class="contents-grid">
+    <a class="toc-item" href="#s1"><span class="toc-num">01</span><span class="toc-title">Executive Summary</span></a>
+    <a class="toc-item" href="#s9"><span class="toc-num">09</span><span class="toc-title">Meta Ads Strategy</span></a>
+    <a class="toc-item" href="#s2"><span class="toc-num">02</span><span class="toc-title">Campaign Overview</span></a>
+    <a class="toc-item" href="#s10"><span class="toc-num">10</span><span class="toc-title">Media Budget Allocation</span></a>
+    <a class="toc-item" href="#s3"><span class="toc-num">03</span><span class="toc-title">Business Objectives</span></a>
+    <a class="toc-item" href="#s11"><span class="toc-num">11</span><span class="toc-title">Creative Requirement Matrix</span></a>
+    <a class="toc-item" href="#s4"><span class="toc-num">04</span><span class="toc-title">Campaign Opportunity</span></a>
+    <a class="toc-item" href="#s12"><span class="toc-num">12</span><span class="toc-title">Funnel Distribution</span></a>
+    <a class="toc-item" href="#s5"><span class="toc-num">05</span><span class="toc-title">Strategic Framework</span></a>
+    <a class="toc-item" href="#s13"><span class="toc-num">13</span><span class="toc-title">Expected Business Impact</span></a>
+    <a class="toc-item" href="#s6"><span class="toc-num">06</span><span class="toc-title">Hero Bundle Strategy</span></a>
+    <a class="toc-item" href="#s14"><span class="toc-num">14</span><span class="toc-title">Success Metrics</span></a>
+    <a class="toc-item" href="#s7"><span class="toc-num">07</span><span class="toc-title">Complimentary Tasting Strategy</span></a>
+    <a class="toc-item" href="#s15"><span class="toc-num">15</span><span class="toc-title">Final Recommendation</span></a>
+    <a class="toc-item" href="#s8"><span class="toc-num">08</span><span class="toc-title">Audience Strategy</span></a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 EXEC SUMMARY -->
+  <section id="s1">
+    <div class="sec-head"><span class="eyebrow">01 · Executive Summary</span><h2>One bundle, the whole brand</h2></div>
+    <p class="lede">The July Payday Sale is not a discount event. It is a warm-audience monetisation play designed to grow average order value and accelerate product discovery around a single hero bundle.</p>
+    <p>Cinnamon Kitchen enters July with a liquidity moment — payday — and a sizeable, under-monetised pool of people who already know the brand: past purchasers, cart abandoners, site visitors and social engagers. Rather than spend the budget buying fresh awareness or eroding price integrity with sitewide discounts, this campaign concentrates <strong>80% of media and creative effort on the middle and bottom of the funnel</strong>, where intent already exists and conversion is cheapest.</p>
+    <p>The commercial engine is <strong>Bundle of Joy</strong> — six customer favourites positioned as the definitive Cinnamon Kitchen experience and reframed as a <em>monthly healthy-snack stock-up</em>. A single high-AOV hero offer replaces a fragmented catalogue sale, lifts basket value, and exposes each buyer to six SKUs in one purchase. To reward the order without discounting, every qualifying purchase unlocks a <strong>complimentary Cocoa &amp; Orange Brownie Cookie</strong> — the brand's highest-repeat SKU — engineered as a retention seed, not a giveaway.</p>
+    <p>Delivered against a ₹2,50,000 target at 2.2× ROAS, the plan is structured so that warm-funnel efficiency carries the blended return comfortably to target, with the modelled outcome landing at <strong>2.26×</strong> — a deliberate buffer against the volatility of a short, seven-day window.</p>
+    <div class="ledger">
+      <div class="ledger-row"><span class="l-label">Revenue target</span><span class="l-val">₹2,50,000</span></div>
+      <div class="ledger-row"><span class="l-label">Planned media spend</span><span class="l-val">₹1,13,500</span></div>
+      <div class="ledger-row"><span class="l-label">Target / modelled ROAS</span><span class="l-val">2.20× / 2.26×</span></div>
+      <div class="ledger-row"><span class="l-label">Hero offer</span><span class="l-val">Bundle of Joy + free tasting</span></div>
+      <div class="ledger-row total"><span class="l-label">Strategic posture</span><span class="l-val">Monetise warmth, not discount</span></div>
+    </div>
+  </section>
+
+  <!-- 02 CAMPAIGN OVERVIEW -->
+  <section id="s2">
+    <div class="sec-head"><span class="eyebrow">02 · Campaign Overview</span><h2>What we are running</h2></div>
+    <p>A focused, time-boxed campaign built around one offer and one idea. Everything — media, creative and messaging — points to the same destination, removing the decision fatigue that fragments a typical sitewide sale.</p>
+    <div class="ledger">
+      <div class="ledger-row"><span class="l-label">Campaign name</span><span class="l-val">July Payday Sale — Bundle of Joy</span></div>
+      <div class="ledger-row"><span class="l-label">Duration</span><span class="l-val">7 days</span></div>
+      <div class="ledger-row"><span class="l-label">Category</span><span class="l-val">Premium healthy snacking · D2C</span></div>
+      <div class="ledger-row"><span class="l-label">Primary funnel focus</span><span class="l-val">MOF + BOF (80%)</span></div>
+      <div class="ledger-row total"><span class="l-label">Positioning</span><span class="l-val">"Your monthly stock-up"</span></div>
+    </div>
+    <p>The positioning shift is the campaign's most important decision. We are not telling customers that <em>everything is on sale.</em> We are telling them it is time to <strong>restock their pantry with the snacks they already love</strong> — a habit, not a promotion. That single reframe changes the buyer's mental model from "should I buy this?" to "this is my monthly order."</p>
+  </section>
+
+  <!-- 03 BUSINESS OBJECTIVES -->
+  <section id="s3">
+    <div class="sec-head"><span class="eyebrow">03 · Business Objectives</span><h2>The two numbers that govern every decision</h2></div>
+    <p>Two KPIs anchor the plan. Every creative, audience and rupee of budget is justified by its contribution to one of them.</p>
+    <div class="statband">
+      <div class="sb"><div class="sb-num">₹2.50L</div><div class="sb-txt">Revenue target across the 7-day window</div></div>
+      <div class="sb"><div class="sb-num">2.2×</div><div class="sb-txt">Blended target return on ad spend</div></div>
+      <div class="sb"><div class="sb-num">₹1.13L</div><div class="sb-txt">Implied media budget at target ROAS</div></div>
+    </div>
+    <h3>Primary objectives</h3>
+    <ul class="clean">
+      <li><strong>Revenue:</strong> ₹2,50,000 in attributed sales.</li>
+      <li><strong>Efficiency:</strong> 2.2× ROAS at the blended account level.</li>
+    </ul>
+    <h3>Secondary objectives that make the primary ones achievable</h3>
+    <ul class="clean">
+      <li>Lift average order value through a single high-value bundle.</li>
+      <li>Drive repeat purchase via the complimentary tasting mechanic.</li>
+      <li>Accelerate product discovery — six SKUs experienced in one order.</li>
+      <li>Improve retention by seeding the brand's highest-repeat product.</li>
+      <li>Monetise warm audiences efficiently before spending on awareness.</li>
+    </ul>
+    <div class="note"><strong>Governing principle.</strong> The campaign is built to <em>protect premium positioning</em>. Discount-led mechanics are explicitly avoided; value is delivered through experience and generosity, not markdown.</div>
+  </section>
+
+  <!-- 04 CAMPAIGN OPPORTUNITY -->
+  <section id="s4">
+    <div class="sec-head"><span class="eyebrow">04 · Campaign Opportunity</span><h2>Why this campaign, why now</h2></div>
+    <p class="lede">Payday is a demand moment the brand has not been deliberately harvesting. The opportunity is to convert existing intent — not to manufacture new awareness.</p>
+    <h3>The timing</h3>
+    <p>Month-end and the first week of the month are when discretionary food budgets are highest and restocking intent is most natural. A "stock-up" narrative is not a marketing construct here; it maps onto a real behaviour the customer is already in the mood to perform.</p>
+    <h3>The under-used asset</h3>
+    <p>The brand sits on a warm audience — past purchasers, cart abandoners, checkout drop-offs, engaged social followers and repeat site visitors — that is comparatively inexpensive to convert and currently under-monetised. Acquiring entirely new customers at premium D2C food prices is expensive; re-engaging people who already trust the brand is where the most efficient revenue lives.</p>
+    <h3>The risk we are avoiding</h3>
+    <p>A conventional sitewide discount would deliver short-term volume at the cost of long-term equity: it trains customers to wait for markdowns and compresses margin. By packaging value into a <strong>bundle plus a complimentary tasting</strong>, we raise basket size and perceived generosity <em>without</em> publishing a discount — the opportunity is to grow revenue while the premium positioning stays intact.</p>
+  </section>
+
+  <!-- 05 STRATEGIC FRAMEWORK -->
+  <section id="s5">
+    <div class="sec-head"><span class="eyebrow">05 · Strategic Framework</span><h2>Five commercial pillars</h2></div>
+    <p>The campaign rests on five reinforcing pillars. Each is stated as a piece of commercial logic, the behavioural reason it works, and the impact it is expected to deliver.</p>
+
+    <div class="pillar" data-n="P1">
+      <h3>Bundle-led AOV growth</h3>
+      <div class="pillar-grid">
+        <div class="pl-row"><div class="pl-k">Business logic</div><div class="pl-v">Lead with one high-value bundle instead of many individually-priced SKUs, anchoring the basket at a higher entry point.</div></div>
+        <div class="pl-row"><div class="pl-k">Why it works</div><div class="pl-v">A single curated offer removes choice friction and reframes the purchase as one decision, not six — buyers commit to a larger basket without feeling they are spending more.</div></div>
+        <div class="pl-row"><div class="pl-k">Commercial impact</div><div class="pl-v">Higher AOV per order lifts revenue per click, which is the most direct lever on ROAS in a fixed-traffic window.</div></div>
+      </div>
+    </div>
+
+    <div class="pillar" data-n="P2">
+      <h3>Monthly pantry stock-up behaviour</h3>
+      <div class="pillar-grid">
+        <div class="pl-row"><div class="pl-k">Business logic</div><div class="pl-v">Position the bundle as a recurring monthly restock rather than a one-off sale purchase.</div></div>
+        <div class="pl-row"><div class="pl-k">Why it works</div><div class="pl-v">Habit framing converts an impulse into a planned, repeatable behaviour and sets the expectation of a next order — the foundation of subscription-like revenue.</div></div>
+        <div class="pl-row"><div class="pl-k">Commercial impact</div><div class="pl-v">Raises purchase frequency and lifetime value beyond the campaign window itself.</div></div>
+      </div>
+    </div>
+
+    <div class="pillar" data-n="P3">
+      <h3>Premium free gift instead of discounts</h3>
+      <div class="pillar-grid">
+        <div class="pl-row"><div class="pl-k">Business logic</div><div class="pl-v">Reward the order with a complimentary premium product rather than a price reduction.</div></div>
+        <div class="pl-row"><div class="pl-k">Why it works</div><div class="pl-v">A gift increases perceived value and delight while the cost of goods is a fraction of an equivalent percentage discount — and it never trains the customer to expect lower prices.</div></div>
+        <div class="pl-row"><div class="pl-k">Commercial impact</div><div class="pl-v">Protects margin and brand equity while improving conversion; the gift cost behaves as a retention investment, not a markdown.</div></div>
+      </div>
+    </div>
+
+    <div class="pillar" data-n="P4">
+      <h3>Warm audience monetisation</h3>
+      <div class="pillar-grid">
+        <div class="pl-row"><div class="pl-k">Business logic</div><div class="pl-v">Concentrate budget on audiences that already know the brand before spending on cold prospecting.</div></div>
+        <div class="pl-row"><div class="pl-k">Why it works</div><div class="pl-v">Warm audiences convert at materially lower cost-per-acquisition because trust and product awareness are already established.</div></div>
+        <div class="pl-row"><div class="pl-k">Commercial impact</div><div class="pl-v">The lowest-cost route to the 2.2× target; warm-funnel efficiency is what carries the blended ROAS.</div></div>
+      </div>
+    </div>
+
+    <div class="pillar" data-n="P5">
+      <h3>Product discovery → repeat purchase</h3>
+      <div class="pillar-grid">
+        <div class="pl-row"><div class="pl-k">Business logic</div><div class="pl-v">Use the bundle to put six products into a single customer's hands at once.</div></div>
+        <div class="pl-row"><div class="pl-k">Why it works</div><div class="pl-v">Trial is the strongest predictor of repeat purchase; a buyer who tastes six SKUs has six reasons to return and a favourite to reorder.</div></div>
+        <div class="pl-row"><div class="pl-k">Commercial impact</div><div class="pl-v">Expands the repeat-purchase surface and seeds future revenue well beyond the seven days.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 HERO BUNDLE -->
+  <section id="s6">
+    <div class="sec-head"><span class="eyebrow">06 · Hero Bundle Strategy</span><h2>Bundle of Joy</h2></div>
+    <p class="lede">Six customer favourites in one box — positioned not as a discount pack, but as the single best way to experience Cinnamon Kitchen.</p>
+    <h3>What's inside</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Role in the bundle</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Berry Cacao Oat Cookies</strong></td><td>Everyday indulgence — broad, low-risk appeal</td></tr>
+          <tr><td><strong>Cacao Hazelnut &amp; Date Fudge</strong></td><td>Rich, gifting-grade hero texture</td></tr>
+          <tr><td><strong>Cheddar Millet Bites</strong></td><td>Savoury counterpoint — widens occasion</td></tr>
+          <tr><td><strong>Cardamom &amp; Almond Biscotti</strong></td><td>Premium coffee-pairing moment</td></tr>
+          <tr><td><strong>Almond Flour &amp; Cacao Cookies</strong></td><td>Clean-label, guilt-free signature</td></tr>
+          <tr><td><strong>Cacao Hazelnut Butter</strong></td><td>Pantry staple — drives repeat utility</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>How we position it</h3>
+    <div class="chips">
+      <span class="chip">The Ultimate Cinnamon Kitchen Experience</span>
+      <span class="chip">Your Monthly Healthy Snack Box</span>
+      <span class="chip">The Best Way to Discover Cinnamon Kitchen</span>
+      <span class="chip">One Bundle. Six Customer Favourites.</span>
+    </div>
+    <p>The framing deliberately avoids "six products bought together." The bundle is sold as a <strong>complete experience and a discovery shortcut</strong> — the curated entry point a new or returning customer should start with, and the easiest decision in the catalogue.</p>
+    <h3>Why a bundle wins commercially</h3>
+    <ul class="clean">
+      <li>It anchors a high AOV from the first click — the single largest lever on ROAS in a short window.</li>
+      <li>It consolidates the basket into one decision, lifting conversion rate.</li>
+      <li>It maximises SKU exposure per order, multiplying repeat-purchase opportunities.</li>
+      <li>It is inherently giftable, widening the reasons to buy.</li>
+    </ul>
+    <div class="note"><strong>Modelling assumption.</strong> Revenue and order projections in this document assume a bundle value of approximately <span class="mono">₹1,499</span> and a blended AOV near <span class="mono">₹1,550–1,600</span>. Replace with confirmed pricing before launch; the framework holds at any bundle price.</div>
+  </section>
+
+  <!-- 07 BROWNIE COOKIE -->
+  <section id="s7">
+    <div class="sec-head"><span class="eyebrow">07 · Complimentary Tasting Strategy</span><h2>The Cocoa &amp; Orange Brownie Cookie</h2></div>
+    <p class="lede">The free gift is not a giveaway. It is the brand's highest-repeat SKU, deployed as a retention seed at the moment of purchase.</p>
+    <p>Every qualifying Payday order unlocks a complimentary <strong>Cocoa &amp; Orange Brownie Cookie</strong> — chosen specifically because it is one of the brand's strongest products on repeat purchase. Putting it into the hands of a buyer who has just discovered six other favourites is the most efficient retention move available.</p>
+    <h3>Why this SKU is the right gift</h3>
+    <div class="cols2">
+      <ul class="dir-list">
+        <li>Highest repeat-purchase rate in the range</li>
+        <li>Introduces a second hero SKU beyond the bundle</li>
+        <li>Creates genuine delight at unboxing</li>
+        <li>Lifts perceived value of the whole order</li>
+      </ul>
+      <ul class="dir-list">
+        <li>Engineers the trigger for a second purchase</li>
+        <li>Improves retention and downstream LTV</li>
+        <li>Delivers a premium <em>tasting</em>, not a markdown</li>
+        <li>Costs a fraction of an equivalent discount</li>
+      </ul>
+    </div>
+    <h3>How we talk about it</h3>
+    <p>Language matters as much as the mechanic. The communication must never read as <em>"Free Product."</em> It is framed as a <strong>complimentary premium tasting</strong> — an invitation, not a bargain.</p>
+    <div class="chips">
+      <span class="chip">Unlock our customer favourite</span>
+      <span class="chip">A complimentary premium tasting</span>
+      <span class="chip">Our most-loved cookie, on us</span>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row"><span class="l-label">Mechanic</span><span class="l-val">Gift on qualifying purchase</span></div>
+      <div class="ledger-row"><span class="l-label">Gift SKU</span><span class="l-val">Cocoa &amp; Orange Brownie Cookie</span></div>
+      <div class="ledger-row"><span class="l-label">Strategic function</span><span class="l-val">Retention seed</span></div>
+      <div class="ledger-row total"><span class="l-label">Accounting view</span><span class="l-val">Investment, not discount</span></div>
+    </div>
+  </section>
+
+  <!-- 08 AUDIENCE -->
+  <section id="s8">
+    <div class="sec-head"><span class="eyebrow">08 · Audience Strategy</span><h2>Warmth first, in strict priority order</h2></div>
+    <p class="lede">The 2.2× target is achievable because the campaign spends where intent already exists. Cold prospecting plays a supporting role only.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Priority</th><th>Audience</th><th>Why it converts</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td><strong>Existing customers</strong></td><td>Already trust the brand; the bundle is positioned as their monthly restock</td></tr>
+          <tr><td class="num">2</td><td><strong>Past purchasers</strong></td><td>Proven willingness to pay; primed for discovery of new SKUs</td></tr>
+          <tr><td class="num">3</td><td><strong>Add to cart</strong></td><td>High intent, incomplete action — bundle + gift removes the last hesitation</td></tr>
+          <tr><td class="num">4</td><td><strong>Initiate checkout</strong></td><td>The warmest non-buyers; a small nudge recovers revenue</td></tr>
+          <tr><td class="num">5</td><td><strong>Website visitors</strong></td><td>Demonstrated interest; need reassurance and an easy entry point</td></tr>
+          <tr><td class="num">6</td><td><strong>Product viewers</strong></td><td>Category-aware; the bundle resolves "which one do I pick?"</td></tr>
+          <tr><td class="num">7</td><td><strong>Instagram engagers</strong></td><td>Brand-affinity audience; responsive to lifestyle and founder content</td></tr>
+          <tr><td class="num">8</td><td><strong>Video viewers</strong></td><td>Have absorbed brand storytelling; ready for a conversion ask</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Why these audiences deliver 2.2×</h3>
+    <p>Each tier carries pre-existing trust and product awareness, which collapses the cost of persuasion. The brand is not paying to explain who it is — only to prompt a purchase decision. Cost-per-acquisition on these pools runs well below cold traffic, and because the offer is a high-AOV bundle, every conversion returns more revenue per rupee spent. Cold prospecting exists in the plan to keep the warm pools topped up, not to carry the number.</p>
+  </section>
+
+  <!-- INTERLUDE -->
+  <div class="interlude">
+    <div class="interlude-inner">
+      <span class="eyebrow">The core idea</span>
+      <blockquote>We are not running a sale. We are giving people a reason to <span class="hl">stock up on what they already love</span> — and a taste of what they'll buy next.</blockquote>
+    </div>
+  </div>
+
+  <!-- 09 META ADS STRATEGY -->
+  <section id="s9">
+    <div class="sec-head"><span class="eyebrow">09 · Meta Ads Strategy</span><h2>Built for conversion, weighted to warmth</h2></div>
+    <p class="lede">The account is structured so that the majority of budget sits in the middle and bottom of the funnel — where the brand already has demand to harvest.</p>
+    <h3>Architecture</h3>
+    <ul class="clean">
+      <li><strong>TOF — Prospecting (20%):</strong> lookalikes of purchasers plus a tight interest layer, kept lean to replenish warm pools.</li>
+      <li><strong>MOF — Engaged retargeting (45%):</strong> the largest block; educates and converts visitors, viewers and social engagers.</li>
+      <li><strong>BOF — Intent retargeting (35%):</strong> closes cart abandoners, checkout drop-offs and existing customers with urgency and the gift mechanic.</li>
+    </ul>
+    <p>All retargeting campaigns run on a <strong>Sales / Purchase</strong> objective to optimise directly for revenue. Prospecting may open on Sales with a broader optimisation event where conversion volume is thin. Budget is concentrated, not scattered: a small number of well-funded ad sets outperform many under-funded ones in a seven-day sprint.</p>
+    <div class="note"><strong>Why 80% on MOF + BOF.</strong> In a one-week window there is no time to warm a cold audience from scratch profitably. The fastest, most certain path to ₹2.5L at 2.2× is to convert people who already know the brand — so that is where four of every five rupees go.</div>
+  </section>
+
+  <!-- 10 MEDIA BUDGET -->
+  <section id="s10">
+    <div class="sec-head"><span class="eyebrow">10 · Media Budget Allocation</span><h2>The media plan</h2></div>
+    <p>₹1,13,500 of planned spend, allocated to maximise warm-funnel return while keeping prospecting alive.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Campaign</th><th>Funnel</th><th>Audience</th><th>Objective</th><th>Budget</th><th>Daily</th><th>Share</th><th>Expected role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Payday Prospecting</strong></td>
+            <td><span class="tag tof">TOF</span></td>
+            <td>1–3% LAL of purchasers · healthy-snacking interests</td>
+            <td>Sales</td>
+            <td class="num">₹22,700</td>
+            <td class="num">₹3,243</td>
+            <td class="num">20%</td>
+            <td>Introduce the bundle; feed warm pools</td>
+          </tr>
+          <tr>
+            <td><strong>Warm Conversion</strong></td>
+            <td><span class="tag mof">MOF</span></td>
+            <td>Site visitors · product viewers · IG &amp; video engagers</td>
+            <td>Sales</td>
+            <td class="num">₹51,100</td>
+            <td class="num">₹7,300</td>
+            <td class="num">45%</td>
+            <td>Educate &amp; convert the warm majority</td>
+          </tr>
+          <tr>
+            <td><strong>Intent Close</strong></td>
+            <td><span class="tag bof">BOF</span></td>
+            <td>ATC · checkout drop-offs · past &amp; existing customers</td>
+            <td>Sales</td>
+            <td class="num">₹39,700</td>
+            <td class="num">₹5,671</td>
+            <td class="num">35%</td>
+            <td>Close with urgency &amp; the gift mechanic</td>
+          </tr>
+        </tbody>
+      </table>
+      <caption>Daily figures rounded. MOF + BOF = 80% of spend. Total planned budget ₹1,13,500 over 7 days.</caption>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row"><span class="l-label">Top of funnel</span><span class="l-val">₹22,700 · 20%</span></div>
+      <div class="ledger-row"><span class="l-label">Middle of funnel</span><span class="l-val">₹51,100 · 45%</span></div>
+      <div class="ledger-row"><span class="l-label">Bottom of funnel</span><span class="l-val">₹39,700 · 35%</span></div>
+      <div class="ledger-row total"><span class="l-label">Total planned spend</span><span class="l-val">₹1,13,500</span></div>
+    </div>
+  </section>
+
+  <!-- 11 CREATIVE MATRIX -->
+  <section id="s11">
+    <div class="sec-head"><span class="eyebrow">11 · Creative Requirement Matrix</span><h2>Ten creatives, every one with a job</h2></div>
+    <p class="lede">This is the operational heart of the campaign. Each creative maps to a funnel stage, a content bucket and a precise marketing angle — nothing is made "just to fill the calendar."</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Theme</th><th>Product</th><th>Funnel</th><th>Bucket</th><th>Angle &amp; direction</th><th>Type</th><th>#</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Payday Launch</strong></td><td>Bundle of Joy</td><td><span class="tag tof">TOF</span></td><td>Founder-led</td>
+            <td>Founder introduces the Payday campaign. Position the bundle as the smartest monthly healthy stock-up, not another sale, and explain why it delivers the complete Cinnamon Kitchen experience.</td>
+            <td>Video</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Bundle Reveal</strong></td><td>Bundle of Joy</td><td><span class="tag tof">TOF</span></td><td>Product-led</td>
+            <td>Premium close-ups of all six products — textures, ingredients, packaging. "Everything you need for healthier snacking this month."</td>
+            <td>Carousel</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>What's Inside Bundle of Joy</strong></td><td>Bundle of Joy</td><td><span class="tag mof">MOF</span></td><td>Founder-led</td>
+            <td>Founder opens the bundle and explains why each product was chosen and how they complement one another. Cinematic textures across cookies, fudge, butter and millet bites.</td>
+            <td>Video</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Healthy Doesn't Feel Like Health Food</strong></td><td>Bundle of Joy</td><td><span class="tag mof">MOF</span></td><td>Product-led</td>
+            <td>Prove that healthy snacks can feel indulgent without compromise.</td>
+            <td>Static</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Unlock Our Customer Favourite</strong></td><td>Bundle + Brownie Cookie</td><td><span class="tag mof">MOF</span></td><td>Offer comms</td>
+            <td>Spend during Payday and unlock a complimentary Cocoa &amp; Orange Brownie Cookie. Frame it as the brand's most-loved tasting experience — never a freebie.</td>
+            <td>Carousel</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Bundle Unboxing Experience</strong></td><td>Bundle of Joy</td><td><span class="tag mof">MOF</span></td><td>UGC / Lifestyle</td>
+            <td>Someone receives, unboxes and tastes every product. Focus on gifting feel, premium packaging and emotional satisfaction.</td>
+            <td>Video</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Customers Keep Coming Back</strong></td><td>Bundle of Joy</td><td><span class="tag mof">MOF</span></td><td>Social proof</td>
+            <td>Testimonials and reorder stories highlighting favourites from the bundle. Reinforce trust through ratings, reviews and repeat behaviour.</td>
+            <td>Static</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Last Chance To Stock Up</strong></td><td>Bundle of Joy</td><td><span class="tag bof">BOF</span></td><td>Offer comms</td>
+            <td>Payday Sale ending soon. Urgency around limited-time availability of the bundle and the complimentary cookie.</td>
+            <td>Static</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Don't Miss Your Complimentary Brownie Cookie</strong></td><td>Brownie Cookie</td><td><span class="tag bof">BOF</span></td><td>Product-led</td>
+            <td>Reminder that every qualifying purchase unlocks the complimentary cookie. Focus on scarcity and premium value addition.</td>
+            <td>Carousel</td><td class="num">1</td>
+          </tr>
+          <tr>
+            <td><strong>Still Thinking?</strong></td><td>Bundle of Joy</td><td><span class="tag bof">BOF</span></td><td>Founder-led</td>
+            <td>Founder addresses hesitant buyers directly — the best chance to discover the bestsellers in one purchase before the campaign ends.</td>
+            <td>Video</td><td class="num">1</td>
+          </tr>
+        </tbody>
+      </table>
+      <caption>10 creatives total · 2 TOF · 5 MOF · 3 BOF. Mix: 4 Video · 3 Carousel · 3 Static.</caption>
+    </div>
+
+    <h3>Creative direction</h3>
+    <p>Every asset should feel premium, minimal and unmistakably Cinnamon Kitchen — luxury D2C, healthy indulgence, a warm café aesthetic. The language is generous, never discount-heavy.</p>
+    <div class="cols2">
+      <ul class="dir-list">
+        <li>Macro food photography</li>
+        <li>Rich chocolate textures</li>
+        <li>Slow-motion pours</li>
+        <li>ASMR crunch sounds</li>
+        <li>Ingredient storytelling</li>
+      </ul>
+      <ul class="dir-list">
+        <li>Warm natural lighting</li>
+        <li>Premium packaging in frame</li>
+        <li>Gift-style unboxing</li>
+        <li>Minimal typography</li>
+        <li>High-end lifestyle visuals</li>
+      </ul>
+    </div>
+
+    <h3>Messaging system</h3>
+    <p>A consistent line of copy runs across the funnel — confident, appetite-led, and free of markdown language.</p>
+    <div class="chips">
+      <span class="chip">Your Monthly Healthy Snack Stock-Up</span>
+      <span class="chip">Six Customer Favourites. One Bundle.</span>
+      <span class="chip">Healthy Never Looked This Indulgent.</span>
+      <span class="chip">Stock Better This Payday.</span>
+      <span class="chip">Treat Yourself Smarter.</span>
+      <span class="chip">Better Snacking Starts Here.</span>
+      <span class="chip">Discover Cinnamon Kitchen In One Box.</span>
+      <span class="chip">The Bundle Everyone Should Start With.</span>
+      <span class="chip">Healthy Snacks You'll Actually Crave.</span>
+      <span class="chip">Payday Deserves Better Snacking.</span>
+    </div>
+  </section>
+
+  <!-- 12 FUNNEL DISTRIBUTION -->
+  <section id="s12">
+    <div class="sec-head"><span class="eyebrow">12 · Funnel Distribution</span><h2>Where the creative effort goes</h2></div>
+    <p class="lede">Eighty per cent of creative investment is concentrated in the middle and bottom of the funnel — because that is where the revenue is won.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Funnel</th><th>Share</th><th>Creatives</th><th>Primary job</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tof">TOF</span></td><td class="num">20%</td><td class="num">2</td><td>Introduce the campaign and frame the bundle as a stock-up</td></tr>
+          <tr><td><span class="tag mof">MOF</span></td><td class="num">50%</td><td class="num">5</td><td>Educate, prove value, and convert the warm majority</td></tr>
+          <tr><td><span class="tag bof">BOF</span></td><td class="num">30%</td><td class="num">3</td><td>Create urgency, close intent, and reinforce the gift</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Why 80% sits in MOF &amp; BOF</h3>
+    <p>Awareness is not the constraint in this campaign — conversion is. The brand already has a warm audience that knows the products; the job of the creative is to <strong>move people who are already interested over the line</strong>, not to introduce the brand to strangers. In a seven-day window, persuasion economics favour the warm funnel decisively: a single MOF testimonial or BOF urgency asset will return more revenue than a top-of-funnel awareness piece that has no time to mature. Concentrating effort where intent already exists is what makes the 2.2× target realistic rather than aspirational.</p>
+  </section>
+
+  <!-- 13 BUSINESS IMPACT -->
+  <section id="s13">
+    <div class="sec-head"><span class="eyebrow">13 · Expected Business Impact</span><h2>The modelled outcome</h2></div>
+    <p class="lede">Weighting spend toward warm audiences lets each funnel stage perform to its natural efficiency — and carries the blended return past target.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Funnel</th><th>Spend</th><th>Modelled ROAS</th><th>Modelled revenue</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tof">TOF</span></td><td class="num">₹22,700</td><td class="num">1.2×</td><td class="num">₹27,240</td></tr>
+          <tr><td><span class="tag mof">MOF</span></td><td class="num">₹51,100</td><td class="num">2.4×</td><td class="num">₹1,22,640</td></tr>
+          <tr><td><span class="tag bof">BOF</span></td><td class="num">₹39,700</td><td class="num">2.7×</td><td class="num">₹1,07,190</td></tr>
+        </tbody>
+      </table>
+      <caption>Illustrative funnel-level ROAS based on typical warm-vs-cold efficiency. Actuals depend on creative and pricing.</caption>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row"><span class="l-label">Total planned spend</span><span class="l-val">₹1,13,500</span></div>
+      <div class="ledger-row"><span class="l-label">Modelled revenue</span><span class="l-val">₹2,57,070</span></div>
+      <div class="ledger-row"><span class="l-label">Modelled blended ROAS</span><span class="l-val">2.26×</span></div>
+      <div class="ledger-row"><span class="l-label">Implied orders (@ ~₹1,575 AOV)</span><span class="l-val">≈ 163</span></div>
+      <div class="ledger-row total"><span class="l-label">Position vs target</span><span class="l-val">+0.06× buffer</span></div>
+    </div>
+    <p>Beyond the headline numbers, the campaign is engineered for downstream value: ~163 buyers each experience six SKUs plus the complimentary tasting, materially expanding the repeat-purchase base. The true return compounds in the weeks after the window closes, through reorders the bundle and gift were designed to trigger.</p>
+  </section>
+
+  <!-- 14 SUCCESS METRICS -->
+  <section id="s14">
+    <div class="sec-head"><span class="eyebrow">14 · Success Metrics</span><h2>How we measure it</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Type</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Revenue</strong></td><td>Primary</td><td class="num">₹2,50,000</td></tr>
+          <tr><td><strong>Blended ROAS</strong></td><td>Primary</td><td class="num">≥ 2.2×</td></tr>
+          <tr><td><strong>Average order value</strong></td><td>Diagnostic</td><td class="num">~₹1,550–1,600</td></tr>
+          <tr><td><strong>Orders</strong></td><td>Diagnostic</td><td class="num">≈ 160+</td></tr>
+          <tr><td><strong>BOF ROAS</strong></td><td>Efficiency</td><td class="num">≥ 2.5×</td></tr>
+          <tr><td><strong>Cost per purchase (warm)</strong></td><td>Efficiency</td><td>Below account average</td></tr>
+          <tr><td><strong>Gift redemption rate</strong></td><td>Mechanic</td><td>High attach on qualifying orders</td></tr>
+          <tr><td><strong>Repeat purchase (30–60 days)</strong></td><td>Downstream</td><td>Uplift vs baseline cohort</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Reading the numbers mid-flight.</strong> If revenue tracks behind on day 3–4, shift budget from TOF into the best-performing MOF/BOF ad sets before touching the offer — protect the premium framing first, optimise media second.</div>
+  </section>
+
+  <!-- 15 FINAL RECOMMENDATION -->
+  <section id="s15">
+    <div class="sec-head"><span class="eyebrow">15 · Final Strategic Recommendation</span><h2>Proceed — and protect the framing</h2></div>
+    <p class="lede">Run the Bundle of Joy campaign as specified. The plan is the most efficient route to ₹2,50,000 at 2.2× because it spends where demand already lives and grows revenue without discounting.</p>
+    <h3>What to protect above all</h3>
+    <p>The single decision that determines whether this campaign builds the brand or quietly erodes it is the <strong>premium framing</strong>. The bundle is a stock-up, not a sale. The cookie is a tasting, not a freebie. Every headline, caption and thumbnail must hold that line — the moment the language slips into markdown territory, the campaign trades long-term equity for short-term volume.</p>
+    <h3>Execution priorities, in order</h3>
+    <ul class="clean">
+      <li><strong>Lock the warm audiences first</strong> — they carry the number; build and exclude them cleanly before launch.</li>
+      <li><strong>Front-load MOF creative</strong> — the five MOF assets do the heaviest lifting; ship them first.</li>
+      <li><strong>Gate the gift to a qualifying purchase</strong> — make the unlock visible at the point of decision.</li>
+      <li><strong>Confirm bundle pricing</strong> — finalise AOV assumptions and re-run the model with real numbers.</li>
+      <li><strong>Hold a daily read</strong> — reallocate within the warm funnel daily; resist discount reflexes.</li>
+    </ul>
+    <div class="ledger">
+      <div class="ledger-row"><span class="l-label">Recommendation</span><span class="l-val">Proceed as planned</span></div>
+      <div class="ledger-row"><span class="l-label">Confidence in target</span><span class="l-val">High (modelled 2.26×)</span></div>
+      <div class="ledger-row"><span class="l-label">Primary risk</span><span class="l-val">Framing drift toward "sale"</span></div>
+      <div class="ledger-row total"><span class="l-label">The one rule</span><span class="l-val">Monetise warmth, never discount</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="f-mark">Bundle of Joy — Your Monthly Healthy Snack Stock-Up</div>
+  <div class="f-meta">Cinnamon Kitchen · July Payday Sale · Confidential Strategy Document</div>
+</footer>
+
+</body>
+</html>
